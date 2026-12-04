@@ -24,3 +24,6 @@ Automatizadas: `npm test`, salida adjunta en `resultados-pruebas.txt`. Las prueb
 | Vercel | Importar repositorio independiente y abrir HTTPS | modo local disponible; cámara con permiso; CORS real puede bloquear diagnóstico |
 
 Estado de casos con webcam física, AWS, Postman y Vercel: **pendientes**. Para documentar evidencia, captura estado inicial, calibración, 11 resultados locales, STOP por pérdida/conflicto y el diagnóstico real (sin credenciales). Nunca interpretes `movimiento` WSS como confirmación del motor.
+
+## V3
+68 pruebas unitarias ejecutadas. Cinco nuevas: sensibilidad, eje dominante horizontal y vertical, diagonal ambigua, histéresis por eje. Prueba manual pendiente: iniciar desarmado; validar salud/catálogo/WSS; confirmar aislamiento; habilitar validación manual, calibrar, armar, reconocer gesto, retornar a neutral y confirmar REST. Verificar que 409 no genere éxito ni evento inventado; confirmar que desconexión deshabilita validación y no reenvía. Probar STOP local, reconexión y caducidad de la muestra. No usar hardware. No se ejecutó esta prueba contra AWS.

@@ -21,3 +21,9 @@ test('WSS handshake, estado inicial, deduplicación y cierre',()=>{let sock;clas
  test('patrón de mecanismo ambiguo sigue rechazado',()=>assert.equal(interpret(open,{...open,fingers:'1?00'},neutral).command,null));
  test('calibración tolera un dedo intermedio',()=>assert.deepEqual(calibration([{...open,fingers:'111?'},open]),neutral));
  test('puño derecho aislado no activa mecanismo',()=>assert.equal(interpret(open,fist,neutral).command,null));
+
+test('V3 eje dominante horizontal',()=>assert.equal(leftGesture({...open,yaw:22,pitch:13},neutral),'DERECHA'));
+test('V3 eje dominante vertical',()=>assert.equal(leftGesture({...open,yaw:13,pitch:-22},neutral),'AVANZAR'));
+test('V3 inclinación 13 grados',()=>assert.equal(leftGesture({...open,yaw:13},neutral),'DERECHA'));
+test('V3 diagonal casi igual rechazada',()=>assert.equal(leftGesture({...open,yaw:20,pitch:18},neutral),null));
+test('V3 histéresis no activa otro eje',()=>assert.equal(leftGesture({...open,pitch:8},neutral,'DERECHA'),'NEUTRO'));

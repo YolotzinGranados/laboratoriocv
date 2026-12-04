@@ -22,11 +22,14 @@ const delta=(a,b)=>((a-b+540)%360)-180;
 export function leftGesture(f,neutral,previous,cfg=CONFIG){
  if(!f||!neutral)return null;
  const yaw=delta(f.yaw,neutral.yaw),pitch=f.pitch-neutral.pitch;
- const threshold=previous&&previous!=='NEUTRO'?cfg.tiltOff:cfg.tiltOn;
- if(Math.abs(yaw)<threshold&&Math.abs(pitch)<threshold)return openPalm(f)||fist(f)?'NEUTRO':null;
+ const horizontal=previous==='IZQUIERDA'||previous==='DERECHA';
+ const vertical=previous==='AVANZAR'||previous==='RETROCEDER';
+ const xThreshold=horizontal?cfg.tiltOff:cfg.tiltOn, yThreshold=vertical?cfg.tiltOff:cfg.tiltOn;
+ const x=Math.abs(yaw)>=xThreshold,y=Math.abs(pitch)>=yThreshold;
+ if(!x&&!y)return openPalm(f)||fist(f)?'NEUTRO':null;
  if(!openPalm(f))return null;
- if(Math.abs(yaw)>=threshold&&Math.abs(pitch)>=threshold)return null;
- return Math.abs(yaw)>=threshold?(yaw>0?'DERECHA':'IZQUIERDA'):(pitch>0?'RETROCEDER':'AVANZAR');
+ if(x&&y&&Math.max(Math.abs(yaw),Math.abs(pitch))<cfg.axisRatio*Math.min(Math.abs(yaw),Math.abs(pitch)))return null;
+ return x&&(!y||Math.abs(yaw)>Math.abs(pitch))?(yaw>0?'DERECHA':'IZQUIERDA'):(pitch>0?'RETROCEDER':'AVANZAR');
 }
 export function rightGesture(f,previous,cfg=CONFIG){
  if(!f)return null;

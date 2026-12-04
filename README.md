@@ -1,3 +1,18 @@
+# Actualización V3 — sensibilidad y diagnóstico REST/WSS
+
+Esta versión conserva el diseño y los módulos originales. Modo local predeterminado; **no existe envío automático de movimientos**. La validación remota es una solicitud REST individual al endpoint real, con confirmación explícita y solo para pruebas con el hardware físicamente desconectado. No constituye control físico seguro. No conecte hardware. El backend puede rechazar HTTP 409 antes de escribir en RDS y no emitir eventos de movimiento. Si se acepta HTTP 201, podría escribir en RDS; el cliente no puede garantizar que el backend rechace una petición. No usar la prueba REST si se exige cero escrituras bajo cualquier circunstancia. No se modifica CONTROL, backend o RDS en el código entregado.
+
+## Procedimiento V3
+1. Consulte salud, cargue catálogo real con JWT de control y confirme aislamiento físico; conecte WSS. Espere Autenticado. La sesión WSS puede seleccionar una unidad en el backend.
+2. Marque Validación REST individual, calibre y rearme la simulación. Realice un gesto estable y vuelva a neutral. El botón de confirmación permite probar la última muestra durante 15 s, sin reproducción automática. Confirme el comando en el diálogo. Ante errores se desarma y exige nueva selección; no se reintenta POST. Al recibir indicación de hardware conectado se cierra WSS. No confiar en los indicadores como sustituto del aislamiento físico.
+3. HTTP 409 es el resultado previsto con placa desconectada. HTTP y eventos WSS reales se muestran por separado. La coincidencia por vehículo, código, origen y hora es aproximada. Pongs no son movimientos. Si cambia de pestaña, el laboratorio cierra cámara y sesión; use un segundo dispositivo o ventanas visibles para la comprobación independiente.
+4. Para mano izquierda: inclinación inicial 12°, salida 7°, eje dominante 1.5:1 cuando ambos ejes superan umbral. Diagonales cercanas se rechazan. Estabilidad 250 ms y pérdida 200 ms sin cambios. Puede ajustar sensibilidad entre 12° y 45°; al aplicar se desarma.
+5. El botón STOP, ambos puños y el STOP por pérdida/conflicto actúan sobre el controlador local; no hay conducción remota automática. La prueba REST individual de DETENER es también manual y no garantiza detención física.
+
+Pruebas: `npm test` (68 pruebas unitarias con dobles de red); no se realizaron pruebas reales con cámara, AWS, RDS ni WSS en esta revisión. Las instrucciones anteriores a V3 que indican bloqueo absoluto de escritura corresponden al modo local y a la versión anterior. No publique JWT.
+
+---
+
 # Laboratorio CV IoT — práctica independiente
 
 Aplicación estática en español. HTML5, CSS3, Bootstrap 5.3.3, JavaScript ES modules, MediaPipe Tasks Vision 0.10.21 (JS y WASM fijados; modelo hand_landmarker float16 versión 1). No requiere instalar frameworks ni backend nuevo. Cámara local sin almacenamiento ni subida de video. **Modo LOCAL por diseño; ninguna acción de la interfaz escribe movimientos en AWS.**
