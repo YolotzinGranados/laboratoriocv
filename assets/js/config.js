@@ -1,6 +1,6 @@
 export const CONFIG = Object.freeze({
   api:'https://44.196.22.143:8000', ws:'wss://44.196.22.143:8000/ws/vehiculos/1', vehicle:1,
-  health:'/health', timeout:7000, origin:'CV_LAB', fps:15, stability:250, loss:200,
+  labWs:'wss://44.196.22.143:8000/ws/laboratorio-cv', labCatalog:'/laboratorio-cv/catalogo', health:'/health', timeout:7000, origin:'CV_LAB', fps:15, stability:250, loss:200,
   tiltOn:12, tiltOff:7, axisRatio:1.5, pinchOn:.30, pinchOff:.42, handScore:.75, angleOpen:140, angleClosed:130,
   neutralFrames:8, eventWindow:8000, pingMs:10000, pongMs:22000, reconnect:[1000,2000,4000,8000,15000],
   media:'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs',

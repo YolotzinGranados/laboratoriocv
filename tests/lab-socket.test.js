@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {parseLabEvent,LabSocket} from '../assets/js/lab-socket.js';
+const valid={tipo:'gesto_simulado',simulado:true,comando:'AVANZAR',id:'test',marca_temporal:'2026-12-04T00:00:00Z'};
+test('acepta confirmación de laboratorio',()=>assert.deepEqual(parseLabEvent(JSON.stringify(valid)),valid));
+test('rechaza evento físico',()=>assert.equal(parseLabEvent(JSON.stringify({...valid,tipo:'movimiento'})),null));
+test('rechaza confirmación sin etiqueta simulada',()=>assert.equal(parseLabEvent(JSON.stringify({...valid,simulado:false})),null));
+test('rechaza comando desconocido',()=>assert.equal(parseLabEvent(JSON.stringify({...valid,comando:'INVALIDO'})),null));
+test('no permite WS inseguro',()=>assert.throws(()=>new LabSocket({url:'ws://localhost'})));
+test('no encola órdenes desconectado',()=>{const socket=new LabSocket({url:'wss://example.test'});assert.equal(socket.send('AVANZAR'),false);assert.equal(socket.pending.size,0);});
