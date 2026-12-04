@@ -1,0 +1,392 @@
+
+> laboratorio-cv-iot@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: distancia 3D
+ok 1 - distancia 3D
+  ---
+  duration_ms: 2.10789
+  type: 'test'
+  ...
+# Subtest: ángulo recto
+ok 2 - ángulo recto
+  ---
+  duration_ms: 0.657757
+  type: 'test'
+  ...
+# Subtest: ángulo rectilíneo
+ok 3 - ángulo rectilíneo
+  ---
+  duration_ms: 0.25656
+  type: 'test'
+  ...
+# Subtest: degeneración
+ok 4 - degeneración
+  ---
+  duration_ms: 0.217695
+  type: 'test'
+  ...
+# Subtest: 21 landmarks válidos
+ok 5 - 21 landmarks válidos
+  ---
+  duration_ms: 0.438906
+  type: 'test'
+  ...
+# Subtest: landmarks inválidos
+ok 6 - landmarks inválidos
+  ---
+  duration_ms: 0.197739
+  type: 'test'
+  ...
+# Subtest: palma abierta sintética
+ok 7 - palma abierta sintética
+  ---
+  duration_ms: 0.392704
+  type: 'test'
+  ...
+# Subtest: pinza normalizada invariante a escala
+ok 8 - pinza normalizada invariante a escala
+  ---
+  duration_ms: 0.522352
+  type: 'test'
+  ...
+# Subtest: lateralidad duplicada rechazada
+ok 9 - lateralidad duplicada rechazada
+  ---
+  duration_ms: 0.52179
+  type: 'test'
+  ...
+# Subtest: lateralidad incierta rechazada
+ok 10 - lateralidad incierta rechazada
+  ---
+  duration_ms: 0.351803
+  type: 'test'
+  ...
+# Subtest: inversión de etiqueta explícita
+ok 11 - inversión de etiqueta explícita
+  ---
+  duration_ms: 0.340432
+  type: 'test'
+  ...
+# Subtest: calibración estable
+ok 12 - calibración estable
+  ---
+  duration_ms: 1.442504
+  type: 'test'
+  ...
+# Subtest: calibración inestable
+ok 13 - calibración inestable
+  ---
+  duration_ms: 0.142968
+  type: 'test'
+  ...
+# Subtest: gesto AVANZAR
+ok 14 - gesto AVANZAR
+  ---
+  duration_ms: 0.27261
+  type: 'test'
+  ...
+# Subtest: gesto RETROCEDER
+ok 15 - gesto RETROCEDER
+  ---
+  duration_ms: 0.056938
+  type: 'test'
+  ...
+# Subtest: gesto IZQUIERDA
+ok 16 - gesto IZQUIERDA
+  ---
+  duration_ms: 0.050867
+  type: 'test'
+  ...
+# Subtest: gesto DERECHA
+ok 17 - gesto DERECHA
+  ---
+  duration_ms: 0.045386
+  type: 'test'
+  ...
+# Subtest: gesto SUBIR_BRAZO
+ok 18 - gesto SUBIR_BRAZO
+  ---
+  duration_ms: 1.350399
+  type: 'test'
+  ...
+# Subtest: gesto BAJAR_BRAZO
+ok 19 - gesto BAJAR_BRAZO
+  ---
+  duration_ms: 0.063237
+  type: 'test'
+  ...
+# Subtest: gesto ABRIR_PALA
+ok 20 - gesto ABRIR_PALA
+  ---
+  duration_ms: 0.043008
+  type: 'test'
+  ...
+# Subtest: gesto CERRAR_PALA
+ok 21 - gesto CERRAR_PALA
+  ---
+  duration_ms: 0.078842
+  type: 'test'
+  ...
+# Subtest: gesto LUZ
+ok 22 - gesto LUZ
+  ---
+  duration_ms: 0.142362
+  type: 'test'
+  ...
+# Subtest: gesto SONIDO
+ok 23 - gesto SONIDO
+  ---
+  duration_ms: 0.051458
+  type: 'test'
+  ...
+# Subtest: gesto DETENER
+ok 24 - gesto DETENER
+  ---
+  duration_ms: 0.036985
+  type: 'test'
+  ...
+# Subtest: zona muerta
+ok 25 - zona muerta
+  ---
+  duration_ms: 0.137878
+  type: 'test'
+  ...
+# Subtest: histéresis
+ok 26 - histéresis
+  ---
+  duration_ms: 0.056861
+  type: 'test'
+  ...
+# Subtest: histéresis pinza
+ok 27 - histéresis pinza
+  ---
+  duration_ms: 0.045795
+  type: 'test'
+  ...
+# Subtest: conflicto
+ok 28 - conflicto
+  ---
+  duration_ms: 0.097178
+  type: 'test'
+  ...
+# Subtest: pérdida mano
+ok 29 - pérdida mano
+  ---
+  duration_ms: 0.045518
+  type: 'test'
+  ...
+# Subtest: diagonal ambigua
+ok 30 - diagonal ambigua
+  ---
+  duration_ms: 0.0859
+  type: 'test'
+  ...
+# Subtest: desarmado por defecto
+ok 31 - desarmado por defecto
+  ---
+  duration_ms: 0.396315
+  type: 'test'
+  ...
+# Subtest: neutral obligatorio
+ok 32 - neutral obligatorio
+  ---
+  duration_ms: 0.110243
+  type: 'test'
+  ...
+# Subtest: estabilidad de 250 ms
+ok 33 - estabilidad de 250 ms
+  ---
+  duration_ms: 0.078377
+  type: 'test'
+  ...
+# Subtest: sin ráfagas
+ok 34 - sin ráfagas
+  ---
+  duration_ms: 0.174641
+  type: 'test'
+  ...
+# Subtest: pérdida 200ms y no repetición
+ok 35 - pérdida 200ms y no repetición
+  ---
+  duration_ms: 0.205285
+  type: 'test'
+  ...
+# Subtest: cambio requiere neutral
+ok 36 - cambio requiere neutral
+  ---
+  duration_ms: 0.084467
+  type: 'test'
+  ...
+# Subtest: STOP inmediato sin repetición
+ok 37 - STOP inmediato sin repetición
+  ---
+  duration_ms: 0.110313
+  type: 'test'
+  ...
+# Subtest: desarmado al fallo
+ok 38 - desarmado al fallo
+  ---
+  duration_ms: 0.075299
+  type: 'test'
+  ...
+# Subtest: STOP manual desarmado
+ok 39 - STOP manual desarmado
+  ---
+  duration_ms: 0.057541
+  type: 'test'
+  ...
+# Subtest: catálogo real, ID no es código
+ok 40 - catálogo real, ID no es código
+  ---
+  duration_ms: 0.906249
+  type: 'test'
+  ...
+# Subtest: catálogo ajeno rechazado
+ok 41 - catálogo ajeno rechazado
+  ---
+  duration_ms: 0.269538
+  type: 'test'
+  ...
+# Subtest: duplicados rechazados
+ok 42 - duplicados rechazados
+  ---
+  duration_ms: 0.10177
+  type: 'test'
+  ...
+# Subtest: comando inactivo
+ok 43 - comando inactivo
+  ---
+  duration_ms: 0.101489
+  type: 'test'
+  ...
+# Subtest: alias ambiguo
+ok 44 - alias ambiguo
+  ---
+  duration_ms: 0.33886
+  type: 'test'
+  ...
+# Subtest: no hay escritura sin política
+ok 45 - no hay escritura sin política
+  ---
+  duration_ms: 0.859895
+  type: 'test'
+  ...
+# Subtest: salud real según JSON (doble de prueba)
+ok 46 - salud real según JSON (doble de prueba)
+  ---
+  duration_ms: 0.80052
+  type: 'test'
+  ...
+# Subtest: salud malformada
+ok 47 - salud malformada
+  ---
+  duration_ms: 0.305081
+  type: 'test'
+  ...
+# Subtest: POST contrato con 201 sintético
+ok 48 - POST contrato con 201 sintético
+  ---
+  duration_ms: 0.715355
+  type: 'test'
+  ...
+# Subtest: 409 hardware ausente no se convierte en éxito
+ok 49 - 409 hardware ausente no se convierte en éxito
+  ---
+  duration_ms: 0.327186
+  type: 'test'
+  ...
+# Subtest: HTTP inseguro rechazado
+ok 50 - HTTP inseguro rechazado
+  ---
+  duration_ms: 0.086693
+  type: 'test'
+  ...
+# Subtest: HTTP 401
+ok 51 - HTTP 401
+  ---
+  duration_ms: 0.39037
+  type: 'test'
+  ...
+# Subtest: evento WSS válido
+ok 52 - evento WSS válido
+  ---
+  duration_ms: 0.335955
+  type: 'test'
+  ...
+# Subtest: evento otro vehículo
+ok 53 - evento otro vehículo
+  ---
+  duration_ms: 0.078566
+  type: 'test'
+  ...
+# Subtest: evento malformado
+ok 54 - evento malformado
+  ---
+  duration_ms: 0.127541
+  type: 'test'
+  ...
+# Subtest: correlación aproximada
+ok 55 - correlación aproximada
+  ---
+  duration_ms: 0.131991
+  type: 'test'
+  ...
+# Subtest: WSS handshake, estado inicial, deduplicación y cierre
+ok 56 - WSS handshake, estado inicial, deduplicación y cierre
+  ---
+  duration_ms: 1.191141
+  type: 'test'
+  ...
+# Subtest: mano izquierda relajada en centro permite mecanismo
+ok 57 - mano izquierda relajada en centro permite mecanismo
+  ---
+  duration_ms: 0.674688
+  type: 'test'
+  ...
+# Subtest: puño izquierdo inclinado no conduce
+ok 58 - puño izquierdo inclinado no conduce
+  ---
+  duration_ms: 0.085546
+  type: 'test'
+  ...
+# Subtest: palma con tres dedos abiertos permite inclinación
+ok 59 - palma con tres dedos abiertos permite inclinación
+  ---
+  duration_ms: 0.112841
+  type: 'test'
+  ...
+# Subtest: derecha relajada con tres dedos abiertos permite conducción
+ok 60 - derecha relajada con tres dedos abiertos permite conducción
+  ---
+  duration_ms: 0.062032
+  type: 'test'
+  ...
+# Subtest: patrón de mecanismo ambiguo sigue rechazado
+ok 61 - patrón de mecanismo ambiguo sigue rechazado
+  ---
+  duration_ms: 0.083996
+  type: 'test'
+  ...
+# Subtest: calibración tolera un dedo intermedio
+ok 62 - calibración tolera un dedo intermedio
+  ---
+  duration_ms: 0.09535
+  type: 'test'
+  ...
+# Subtest: puño derecho aislado no activa mecanismo
+ok 63 - puño derecho aislado no activa mecanismo
+  ---
+  duration_ms: 0.054348
+  type: 'test'
+  ...
+1..63
+# tests 63
+# suites 0
+# pass 63
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 161.529261

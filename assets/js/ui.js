@@ -1,0 +1,7 @@
+import {GESTURES} from './config.js';
+import {resolveCommand} from './api-client.js';
+export const $=id=>document.getElementById(id);
+export const text=(id,value)=>{$(id).textContent=String(value);};
+export function log(message){const p=document.createElement('p');p.textContent=`[${new Date().toLocaleTimeString('es-MX',{hour12:false})}] ${message}`;const root=$('console');root.append(p);while(root.childElementCount>80)root.firstElementChild.remove();root.scrollTop=root.scrollHeight;}
+const descriptions=['Izquierda · inclinación de palma hacia delante','Izquierda · inclinación de palma hacia atrás','Izquierda · inclinación lateral izquierda','Izquierda · inclinación lateral derecha','Derecha · índice extendido','Derecha · índice y medio extendidos','Derecha · pulgar extendido, otros dedos cerrados','Derecha · pinza pulgar–índice','Derecha · meñique extendido','Derecha · anular y meñique extendidos','Ambos puños / botón / Enter'];
+export function renderCatalog(catalog=null){const body=$('gestures');body.replaceChildren();GESTURES.forEach((command,i)=>{const row=document.createElement('tr');const item=catalog?resolveCommand(catalog,command):null;for(const value of [descriptions[i],command,catalog?(item?`${item.nombre} · ID ${item.id_comando} / código ${item.codigo}`:'No disponible o ambiguo'):'Sin verificar']){const td=document.createElement('td');td.textContent=value;row.append(td);}body.append(row);});}

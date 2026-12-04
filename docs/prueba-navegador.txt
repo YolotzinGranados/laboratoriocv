@@ -1,0 +1,5 @@
+No completada: la navegación Chromium en el entorno fue bloqueada por política administrativa o no permitió cargar el origen de prueba. No se afirma validación de interfaz en navegador.
+Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://cv-lab.test/
+Call log:
+  - navigating to "https://cv-lab.test/", waiting until "load"
+
